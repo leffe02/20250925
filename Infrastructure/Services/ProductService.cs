@@ -17,6 +17,7 @@ public class ProductService : IProductService
         if (price < 0)
         {
             Console.WriteLine("Priset måste vara större än noll");
+            return;
         }
         var product = new Product
         {
@@ -49,7 +50,7 @@ public class ProductService : IProductService
  
     }
 
-    public void LoadToFile(string filePath)
+    public void LoadFromFile(string filePath)
     {
         if (!File.Exists(filePath))
         {
@@ -67,5 +68,8 @@ public class ProductService : IProductService
         File.WriteAllText(filePath, JsonSerializer.Serialize(_products, new JsonSerializerOptions { WriteIndented = true }));
     }
 
-    
+    public void AddProductToList(Product product)
+    {
+        _products.Add(product);
+    }
 }
